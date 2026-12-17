@@ -1,0 +1,74 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Create build directory",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-Command",
+                "New-Item -ItemType Directory -Force -Path '${workspaceFolder}\\build' | Out-Null"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "Build Last Frontier (GCC C++17)",
+            "type": "process",
+            "command": "D:/APPS/msys64/ucrt64/bin/g++.exe",
+            "args": [
+                "-std=c++17",
+                "-Wall",
+                "-Wextra",
+                "-Wpedantic",
+                "-finput-charset=UTF-8",
+                "-fexec-charset=UTF-8",
+                "-I",
+                "${workspaceFolder}/include",
+                "${workspaceFolder}/src/Enemy.cpp",
+                "${workspaceFolder}/src/Field.cpp",
+                "${workspaceFolder}/src/Game.cpp",
+                "${workspaceFolder}/src/Radar.cpp",
+                "${workspaceFolder}/src/Tower.cpp",
+                "${workspaceFolder}/src/WaveGenerator.cpp",
+                "${workspaceFolder}/src/main.cpp",
+                "-o",
+                "${workspaceFolder}/build/last_frontier.exe"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": "Create build directory",
+            "dependsOrder": "sequence",
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Run Last Frontier",
+            "type": "process",
+            "command": "${workspaceFolder}/build/last_frontier.exe",
+            "dependsOn": "Build Last Frontier (GCC C++17)",
+            "dependsOrder": "sequence",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "focus": true,
+                "panel": "dedicated"
+            }
+        }
+    ]
+}
