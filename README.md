@@ -1,18 +1,5 @@
 # Последний рубеж — консольный Tower Defense на C++17
 
-## Сборка и запуск
-
-```bash
-make          # сборка:  g++ -std=c++17 -Wall -Wextra -Wpedantic -Iinclude src/*.cpp -o build/last_frontier
-make run      # собрать и запустить
-make clean    # удалить build/
-```
-
-Или через CMake: `cmake -S . -B build && cmake --build build`.
-На Windows (MinGW/MSYS2) подойдёт та же команда `g++`; в Visual Studio — создать проект и добавить `src/*.cpp`, путь `include` указать в «Дополнительных каталогах включаемых файлов», стандарт — C++17.
-
-Игру можно прогнать скриптом: `printf '1\n\n0\n0\n' | ./build/last_frontier` (команды читаются построчно из stdin).
-
 ## Как показать проект преподавателю
 
 1. Откройте терминал в корневой папке проекта и соберите его: `make` (или `cmake -S . -B build && cmake --build build`).
